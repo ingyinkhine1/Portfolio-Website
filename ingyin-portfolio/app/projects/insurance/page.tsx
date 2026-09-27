@@ -21,7 +21,8 @@ const dashboardPages = [
   },
 ];
 
-export default function InsuranceProjectPage() {
+export default function InsuranceProjectPage()
+ {const [showVideo, setShowVideo] = useState(false);
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
 
   return (
@@ -321,18 +322,20 @@ export default function InsuranceProjectPage() {
 
             <div className="flex flex-wrap gap-4 mt-8">
               <button
-                disabled
-                className="px-6 py-3 rounded-lg bg-violet-600/40 text-violet-200 cursor-not-allowed"
-              >
-                Walkthrough — Coming Soon
-              </button>
+  onClick={() => setShowVideo(true)}
+  className="px-6 py-3 rounded-lg bg-purple-700 text-white hover:bg-purple-600 transition"
+>
+  Watch Dashboard Walkthrough ▶
+</button>
 
-              <button
-                disabled
-                className="px-6 py-3 rounded-lg border border-slate-700 text-slate-500 cursor-not-allowed"
-              >
-                GitHub / PBIX — Coming Soon
-              </button>
+  <a
+  href="https://github.com/ingyinkhine1/Portfolio-Website/tree/main/ingyin-portfolio/projects/insurance-market-analysis"
+  target="_blank"
+  rel="noopener noreferrer"
+  className="px-6 py-3 rounded-lg border border-purple-500/50 text-purple-300 hover:bg-purple-500/10 transition"
+>
+  View GitHub / PBIX →
+</a>
             </div>
           </div>
         </div>
@@ -367,6 +370,42 @@ export default function InsuranceProjectPage() {
           </div>
         </div>
       )}
+      {showVideo && (
+  <div
+    className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 md:p-8"
+    onClick={() => setShowVideo(false)}
+  >
+    <div
+      className="relative w-full max-w-6xl"
+      onClick={(e) => e.stopPropagation()}
+    >
+      {/* CLOSE BUTTON */}
+      <button
+        type="button"
+        onClick={() => setShowVideo(false)}
+        className="absolute top-4 right-4 z-[60] flex h-12 w-12 items-center justify-center rounded-full bg-white text-3xl font-bold text-slate-900 shadow-xl transition hover:bg-violet-200"
+        aria-label="Close walkthrough"
+      >
+        ×
+      </button>
+
+      {/* VIDEO */}
+      <video
+        controls
+        autoPlay
+        muted
+        playsInline
+        className="w-full max-h-[90vh] rounded-2xl bg-black shadow-2xl"
+      >
+        <source
+          src="/projects/insurance/dashboard-walkthrough.mp4"
+          type="video/mp4"
+        />
+        Your browser does not support the video tag.
+      </video>
+    </div>
+  </div>
+)}
     </main>
   );
 }
